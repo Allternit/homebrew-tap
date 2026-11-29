@@ -5,7 +5,7 @@
 class GizziCode < Formula
   desc "AI-powered terminal interface for the Allternit ecosystem"
   homepage "https://docs.gizziio.com"
-  version "2.25.0"
+  version "2.26.0"
   license "Apache-2.0"
 
   # gizzi-code doesn't statically link ripgrep; Glob/Grep use `rg` on PATH.
@@ -18,25 +18,25 @@ class GizziCode < Formula
   # macOS ARM64 (Apple Silicon)
   if OS.mac? && Hardware::CPU.arm?
     url "#{base_url}/gizzi-code-v#{version}-darwin-arm64.tar.gz"
-    sha256 "f61f51fb379114dcaea3921ade189adadead60dc9c3489505a9946315e992277"
+    sha256 "7eebea224205c0fbf1afe668e6d08509b94e16889759f59b269e38e82229624a"
   end
 
   # macOS Intel
   if OS.mac? && Hardware::CPU.intel?
     url "#{base_url}/gizzi-code-v#{version}-darwin-x64.tar.gz"
-    sha256 "0b32f4b3626e9bf90bbbcba7c076c9240d056ea9b68df3005daa9e281d1194ea"
+    sha256 "9f2e6853b87590f9675fbc7340aa2c5e047b674686864de5f29dca043896d4cd"
   end
 
   # Linux ARM64
   if OS.linux? && Hardware::CPU.arm?
     url "#{base_url}/gizzi-code-v#{version}-linux-arm64.tar.gz"
-    sha256 "1f104cb47ff3bea4988331ca095b81f366b49fcea0f52eae167d9fd019c40d1e"
+    sha256 "b77a0f9cd76fb781e1d2bae9d71bc39245c79658dd45f13032f0a3e1df7f3769"
   end
 
   # Linux x64
   if OS.linux? && Hardware::CPU.intel?
     url "#{base_url}/gizzi-code-v#{version}-linux-x64.tar.gz"
-    sha256 "07d14ab7dbb7af002d77c6fc9447ea1035a29bece48730e51c2623359a941df1"
+    sha256 "cbdf4dd48c68b27a9d4548abd97a784f70949db9871c462e123328d825c62ed9"
   end
 
   def install
