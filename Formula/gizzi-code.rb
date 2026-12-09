@@ -5,7 +5,7 @@
 class GizziCode < Formula
   desc "AI-powered terminal interface for the Allternit ecosystem"
   homepage "https://docs.gizziio.com"
-  version "2.27.0"
+  version "2.28.1"
   license "Apache-2.0"
 
   # gizzi-code doesn't statically link ripgrep; Glob/Grep use `rg` on PATH.
@@ -18,25 +18,25 @@ class GizziCode < Formula
   # macOS ARM64 (Apple Silicon)
   if OS.mac? && Hardware::CPU.arm?
     url "#{base_url}/gizzi-code-v#{version}-darwin-arm64.tar.gz"
-    sha256 "2c427765ed030a5a7fe1eabab81270b5385ad0f5938883e86fc3ef020a050c3a"
+    sha256 "be09e589aca5064521f397ad77a299b6b068740a148c4ce2b8ffec573f575130"
   end
 
   # macOS Intel
   if OS.mac? && Hardware::CPU.intel?
     url "#{base_url}/gizzi-code-v#{version}-darwin-x64.tar.gz"
-    sha256 "c2038025cc81a389f2a100a7ec52561b37052af5ac75e33e82f9315a7f764220"
+    sha256 "23770fe63df4d2a05c6d27297cea3f5da39144b238e864c40c4e25ba8421c6ee"
   end
 
   # Linux ARM64
   if OS.linux? && Hardware::CPU.arm?
     url "#{base_url}/gizzi-code-v#{version}-linux-arm64.tar.gz"
-    sha256 "9920e96e818b3d2e8fda593b1689132ffe8033efdaf3ddd756bd88dd2fe69b25"
+    sha256 "afb19a286905014a6cd788842078179c6834a06456865d9b00a65a6850854468"
   end
 
   # Linux x64
   if OS.linux? && Hardware::CPU.intel?
     url "#{base_url}/gizzi-code-v#{version}-linux-x64.tar.gz"
-    sha256 "2e66da905a67add356373e2014c34054531701edc3472055f33fe36d93538eac"
+    sha256 "bcbf6e6de94415ed6878c8b5f2916ab1e208513ea85e097e2bbcc938b1d761b3"
   end
 
   def install
@@ -48,6 +48,12 @@ class GizziCode < Formula
     libexec.install "allternit-files-mount" if File.exist?("allternit-files-mount")
     bin.install_symlink libexec/"gizzi-code"
     bin.install_symlink libexec/"gizzi-code" => "gizzi"
+    # `allternit-driver mcp` == `gizzi driver mcp` (stdio MCP server for other agents).
+    (bin/"allternit-driver").write <<~SH
+      #!/bin/sh
+      exec "#{libexec}/gizzi-code" driver "$@"
+    SH
+    (bin/"allternit-driver").chmod 0755
 
     # Install shell completions
     bash_completion.install "completions/gizzi-code.bash" if File.exist?("completions/gizzi-code.bash")
