@@ -1,9 +1,9 @@
 cask "allternit" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.1.36"
-  sha256 arm:   "d71d638ca914ff32f195df0420ce7147dbc8f66bba22263f4ff6fffc45d80514",
-         intel: "3779344251c9075d744de704251842db1840f39d7ec81fff3abf3fce843cbb07"
+  version "1.1.37"
+  sha256 arm:   "88a4c3c4f346a26e6830f10347ce583385b75aa95eaa76e19490a4ae21ed98d2",
+         intel: "d878a124cb3986d26c108b2d5913fc8fd133c7a648f503936366e1f3f4fddd2b"
 
   url "https://github.com/Allternit/desktop/releases/download/v#{version}/Allternit-Desktop-#{version}-#{arch}.dmg"
   name "Allternit Desktop"
